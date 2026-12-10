@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160f1b">
+  <meta name="description" content="A daily music guessing game. Seven tracks, ten seconds each.">
+  <title>Deep Cuts — The daily vinyl dig</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-record" aria-hidden="true"></span><span>DEEP<span class="brand-accent"> CUTS</span></span></div>
+      <button type="button" class="help-button" id="open-help"><span aria-hidden="true">?</span> How to play</button>
+    </div>
+  </header>
+
+  <main class="cabinet">
+    <div class="masthead">
+      <p class="eyebrow"><span aria-hidden="true"></span> THE DAILY VINYL DIG <span aria-hidden="true"></span></p>
+      <h1>DEEP <span>CUTS</span></h1>
+      <p class="tagline">Seven tracks. Ten seconds each.</p>
+    </div>
+
+    <section class="stage" id="stage" aria-label="Record shop">
+      <svg id="shop" viewBox="0 0 900 350" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="art-title"><title id="art-title">Pixel-art record shop with a hand flipping through a crate of vinyl</title></svg>
+      <div class="stage-hud">
+        <div class="scoreboard" id="scoreboard"><span>SCORE</span><output id="score" aria-label="Score" aria-live="off">0000</output><span id="points-pop" aria-hidden="true"></span></div>
+      </div>
+      <div class="stage-bottom"><span id="record-count">000 VINYL FLICKED</span></div>
+      <div class="track-reveal" id="track-reveal" hidden>
+        <p id="track-feedback" role="status"></p>
+      </div>
+      <div id="round-countdown" class="stage-countdown" role="timer" hidden>
+        <span id="countdown-label"></span>
+        <span id="countdown-seconds"></span>
+      </div>
+
+      <section class="console" id="console" aria-label="Song challenge">
+        <div class="console-top">
+          <div class="round-progress">
+            <span id="round-label">TRACK 01 / 07</span>
+            <ol id="round-markers" aria-label="Track progress"></ol>
+          </div>
+          <div id="clock" class="clock" aria-label="Time remaining">
+            <span class="clock-icon" aria-hidden="true"></span><span id="seconds">10.0</span><span class="seconds-unit">s</span>
+          </div>
+          <div class="timer-track" aria-hidden="true"><div id="timer-fill"></div></div>
+        </div>
+
+        <div class="console-body">
+          <div class="prompt">
+            <h2 id="prompt-title">Ready to dig?</h2>
+            <p id="prompt-message" aria-live="polite">Listen to the clip and type the song title.</p>
+          </div>
+          <div class="actions">
+            <p id="daily-lock" class="daily-lock" hidden>Come back tomorrow to play again.</p>
+            <div id="round-actions" class="round-actions">
+              <button type="button" id="advance" class="primary"><span class="play-icon" aria-hidden="true"></span><span id="advance-label">Start digging</span></button>
+              <button type="button" id="skip-unavailable" class="text-button" hidden>Skip track</button>
+            </div>
+            <form id="guess-form" hidden>
+              <label class="sr-only" for="guess">Song title</label>
+              <div class="guess-row"><input id="guess" maxlength="180" autocomplete="off" spellcheck="false" placeholder="Type the song title…" required><button class="primary" type="submit">Guess</button></div>
+              <button type="button" id="skip-track" class="text-button">Skip track</button>
+            </form>
+          </div>
+        </div>
+        <div class="results" id="results" hidden>
+          <figure id="player-ranking" class="ranking" aria-labelledby="ranking-title" tabindex="-1">
+            <figcaption>
+              <h3 id="ranking-title"></h3>
+              <p id="ranking-percentile"></p>
+            </figcaption>
+            <svg id="score-curve" viewBox="0 0 480 128" role="img" aria-labelledby="curve-title">
+              <title id="curve-title"></title>
+              <path class="curve-axis" d="M24 100H456 M24 100v5 M240 100v5 M456 100v5"/>
+              <path id="curve-area" class="curve-area"/>
+              <path id="curve-line" class="curve-line"/>
+              <line id="curve-marker" class="curve-marker" y1="8" y2="100"/>
+              <circle id="curve-dot" class="curve-dot" r="4"/>
+              <text class="curve-tick" x="24" y="121" text-anchor="start">0</text>
+              <text class="curve-tick" x="240" y="121" text-anchor="middle">3,500</text>
+              <text class="curve-tick" x="456" y="121" text-anchor="end">7,000 pts</text>
+            </svg>
+            <p class="ranking-note">Percentiles are illustrative. The cyan marker shows your score.</p>
+          </figure>
+          <ol class="summary" id="summary" aria-label="Tracks played"></ol>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-top"><h2 id="help-title">How to play</h2><form method="dialog"><button class="help-button" aria-label="Close help">✕</button></form></div>
+    <ul><li>Listen to each of the seven song previews.</li><li>Type the song title within ten seconds. You can try again while there’s time.</li><li>Guess faster to score more points and flick through more vinyl.</li></ul>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+  <audio id="preview" preload="auto"></audio>
+</body>
+</html>
